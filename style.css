@@ -1,0 +1,139 @@
+:root {
+    --bg-color: #0d1117;
+    --accent-color: #58a6ff;
+    --text-main: #c9d1d9;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Fira Code', 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+.sub-header {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 2rem;
+}
+
+.countdown-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 3rem;
+}
+
+.unit-box {
+    background: var(--glass);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 100px;
+    backdrop-filter: blur(10px);
+}
+
+.unit-box span {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(88, 166, 255, 0.5);
+}
+
+/* Flip effect simulation for seconds */
+#seconds {
+    transition: transform 0.2s ease-in;
+}
+
+.unit-box label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.5;
+}
+
+.quote-container {
+    max-width: 600px;
+    margin: 0 auto;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 20px;
+}
+
+#quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+#progress-bar {
+    height: 100%;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    width: 0%; /* Will be updated by JS */
+    transition: width 1s ease-in-out;
+}
+.unit-box span {
+    display: inline-block;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(88, 166, 255, 0.5);
+    
+    /* The Magic: Perspective and Transition */
+    transition: transform 0.15s ease-in, opacity 0.15s;
+    transform-origin: center;
+}
+
+
+.flip {
+    transform: rotateX(-90deg);
+    opacity: 0;
+}
+.settings {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.3;
+    transition: opacity 0.3s;
+}
+.settings:hover { opacity: 1; }
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 20px;
+}
+input:checked + .slider { background-color: var(--accent-color); }

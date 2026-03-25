@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>New Tab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <p class="sub-header">Another month passes in...</p>
+
+        <div class="countdown-grid">
+            <div class="unit-box"><span id="days">00</span><label>DAYS</label></div>
+            <div class="unit-box"><span id="hours">00</span><label>HOURS</label></div>
+            <div class="unit-box"><span id="minutes">00</span><label>MINS</label></div>
+            <div class="unit-box" id="sec-box"><span id="seconds">00</span><label>SECS</label></div>
+        </div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div class="quote-container">
+            <p id="quote">"Loading consistency..."</p>
+            <span id="author"></span>
+        </div>
+        <div class="settings">
+            <label class="switch">
+                <input type="checkbox" id="quote-toggle" checked>
+                <span class="slider"></span>
+            </label>
+            <span class="label-text">Show Quotes</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
